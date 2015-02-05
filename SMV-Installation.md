@@ -8,7 +8,7 @@ This page will illustrate how to install [SMV](https://github.com/TresAmigosSD/S
 Install JDK
 ===========
 
-* Go to JDK homepage (http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) and agree the license agreement
+* Go to homepage of [JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) and agree the license agreement
 * Download proper source file like **jdk-7u75-linux-x64.tar**.
 * Unpack package with 
 ```shell
