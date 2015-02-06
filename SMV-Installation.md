@@ -88,4 +88,42 @@ $ git clone https://github.com/TresAmigosSD/SMV.git
 $ mvn clean install
 ```
 
+SMV Test of EDD
+=======
+Download sample zip level employment data via
+```shell
+$ http://www2.census.gov/econ2012/CB/sector00/CB1200CZ11.zip 
+$ unzip CB1200CZ11.zip
+```
 
+Pre-load SMV jar when run spark-shell. 
+
+```shell
+$ ADD_JARS=/path/to/smv/target/smv-1.0-SNAPSHOT.jar spark-shell -i sparkEDD.scala
+```
+where `sparkEDD.scala` will be loaded for convenience. It could look like the follows,
+
+```scala
+import org.apache.spark.sql.SQLContext
+import org.tresamigos.smv._
+val sqlContext = new SQLContext(sc)
+import sqlContext._
+import org.apache.spark.sql.catalyst.expressions._
+implicit val ca=CsvAttributes(delimiter = '|', hasHeader = true)
+val file=sqlContext.csvFileWithSchemaDiscovery("CB1200CZ11.dat", 100000)
+val res = file.edd.addBaseTasks().createReport
+res.saveAsTextFile("report/edd")
+```
+The output in `report/edd` should like
+```
+Total Record Count:                        38818
+ST                   Non-Null Count:        38818
+ST                   Average:               29.266989540934617
+ST                   Standard Deviation:    15.489890281737008
+ST                   Min:                   1
+ST                   Max:                   99
+ZIPCODE              Non-Null Count:        38818
+ZIPCODE              Average:               49750.09928383732
+ZIPCODE              Standard Deviation:    27804.662445936523
+ZIPCODE              Min:                   501
+```
