@@ -16,7 +16,7 @@ $ sudo apt-get install git
 
 Install NPM and nodejs
 ===========
-* Download [Node](http://nodejs.org) package of version 0.0.17 which is supported by current Cloud 9 **_while higher version seems not work_**.
+* Download [Node](http://nodejs.org) package of version 0.8.17 which is supported by current Cloud 9 **_while higher version seems not work_**.
 ```shell
 $ wget -c http://nodejs.org/dist/v0.8.17/node-v0.8.17-linux-x64.tar.gz
 ```
