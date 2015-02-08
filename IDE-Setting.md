@@ -32,6 +32,17 @@ export PATH="$PATH:$NODE_JS_HOME/bin:$NODE_PATH"
 ```
 Then source the enviroment file via ```$ source ~/.bashrc```
 
+* On Mac OSX, node version management, nvm, will be useful for installing the right version of Node. 
+```
+$ wget https://raw.github.com/creationix/nvm/master/install.sh
+$ ./install.sh
+```
+Then open a new terminal
+```
+$ nvm install 0.8
+$ nvm use 0.8
+```
+
 Install Cloud 9
 ========
 * Download Package
